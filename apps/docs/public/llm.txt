@@ -159,6 +159,12 @@ type SsgoiConfig = {
   skipAnimationOnBack?: ('ios' | 'android' | 'desktop' | 'all')[];
   // default: ['ios']
 
+  // Re-enable back navigation animation on specific platforms
+  // Overrides skipAnimationOnBack when both match current platform
+  animateOnBack?: ('ios' | 'android' | 'desktop' | 'all')[];
+  // default: []
+  // Note: You can still disable skipping globally with skipAnimationOnBack: []
+
   // Auto preserve/restore scroll position
   experimentalPreserveScroll?: boolean;  // default: false
 

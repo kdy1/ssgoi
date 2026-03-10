@@ -470,6 +470,7 @@ export type SsgoiConfig = {
   skipOnIosSwipe?: boolean;
   /**
    * Skip animations on browser back navigation for specified platforms
+   * `animateOnBack` takes precedence when both match the current platform.
    *
    * @example
    * // iOS only (default)
@@ -488,6 +489,23 @@ export type SsgoiConfig = {
    * @default ['ios']
    */
   skipAnimationOnBack?: Platform[];
+  /**
+   * Force-enable animations on browser back navigation for specified platforms.
+   * Overrides `skipAnimationOnBack` when both match the current platform.
+   *
+   * @example
+   * // Re-enable iOS back animation while keeping default skip behavior elsewhere
+   * animateOnBack: ['ios']
+   *
+   * // Re-enable all platforms
+   * animateOnBack: ['all']
+   *
+   * // Disabled (default)
+   * animateOnBack: []
+   *
+   * @default []
+   */
+  animateOnBack?: Platform[];
   /**
    * @description Automatically preserve and restore scroll position when navigating between pages.
    * When enabled, SSGOI will:

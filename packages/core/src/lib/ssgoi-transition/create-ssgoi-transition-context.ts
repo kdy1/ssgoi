@@ -75,6 +75,7 @@ export function createSggoiTransitionContext(
     middleware = (from, to) => ({ from, to }), // Identity function as default
     skipOnIosSwipe,
     skipAnimationOnBack,
+    animateOnBack = [],
     experimentalPreserveScroll = false, // Default to false - manual scroll management
     scrollResetPatterns = [], // Default to empty array - no routes reset scroll
   } = options;
@@ -92,8 +93,10 @@ export function createSggoiTransitionContext(
   const resolvedPlatforms: Platform[] =
     skipAnimationOnBack ?? (skipOnIosSwipe === false ? [] : ["ios"]);
 
-  // Determine if we should skip on back navigation based on current platform
-  const shouldSkipOnBack = matchPlatform(resolvedPlatforms);
+  // Determine back-navigation behavior with explicit opt-in override:
+  // skip when skipAnimationOnBack matches, unless animateOnBack also matches.
+  const shouldSkipOnBack =
+    matchPlatform(resolvedPlatforms) && !matchPlatform(animateOnBack);
 
   // Internal options (set by framework adapters)
   const { outFirst = true, createNavigationDetector } = internalOptions || {};
